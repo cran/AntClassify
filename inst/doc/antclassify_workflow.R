@@ -51,7 +51,7 @@ colnames(dados) <- gsub("_", " ", colnames(dados))
 dados
 
 ## -----------------------------------------------------------------------------
-resultado <- antclassify(dados)
+resultado <- antclassify(dados, validate = FALSE, plot = FALSE)
 
 ## -----------------------------------------------------------------------------
 names(resultado)
@@ -62,30 +62,38 @@ resultado$endemics
 resultado$rarity
 
 ## -----------------------------------------------------------------------------
-guilds <- assign_guild_ants(dados)
+guilds <- assign_guild_ants(dados, validate = FALSE, plot = FALSE)
 
 head(guilds$table)
-guilds$plot
 
 ## -----------------------------------------------------------------------------
-exotics <- check_exotic_ants(dados)
+exotics <- check_exotic_ants(dados, validate = FALSE, plot = FALSE)
 exotics
 
 ## -----------------------------------------------------------------------------
-endemics <- check_endemic_atlantic_ants(dados)
+endemics <- check_endemic_atlantic_ants(dados, validate = FALSE, plot = FALSE)
 endemics
 
 ## -----------------------------------------------------------------------------
-rarity <- check_rarity_atlantic_ants(dados)
+rarity <- check_rarity_atlantic_ants(dados, validate = FALSE, plot = FALSE)
 rarity
 
 ## -----------------------------------------------------------------------------
-dados_exemplo <- data.frame(
-  "Atta sexdens" = 10,
-  "Camponotus atriceps" = 5
-)
+data(ant_community)
 
-dados_exemplo
+# Run the pipeline on the built‑in dataset
+res_com <- antclassify_community(ant_community, guild_col = "antclassify_guild",
+                                 validate = FALSE)
+
+# Abundance matrix (sites × guilds)
+res_com$guild_abundance
+
+# Guild richness per site
+res_com$guild_richness
+
+## -----------------------------------------------------------------------------
+data(ant_community)
+ant_community
 
 ## ----eval=FALSE---------------------------------------------------------------
 # dados <- read.csv("data.csv", check.names = FALSE)

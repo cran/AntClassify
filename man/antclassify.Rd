@@ -29,13 +29,13 @@ Runs all ecological classification functions of the package.
 data(ant_community)
 
 # Run the full pipeline (validation disabled for speed)
-resultado <- antclassify(ant_community, validate = FALSE, plot = FALSE)
+results <- antclassify(ant_community, validate = FALSE, plot = FALSE)
 
 # Inspect the results
-names(resultado)
-head(resultado$guilds$table)
-resultado$exotic$table
-resultado$endemic$table
-resultado$rarity$table
+names(results)
+head(results$guilds$table)
+results$exotic$table
+results$endemic$table
+results$rarity$table
 }
 }

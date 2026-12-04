@@ -18,7 +18,7 @@
 #' @export
 check_endemic_atlantic_ants <- function(comm, verbose = TRUE, plot = TRUE,
                                         plot_type = c("status", "species"),
-                                        validate = TRUE, delay = 0.5) {
+                                        validate = FALSE, delay = 0.5) {
 
   plot_type <- match.arg(plot_type)
 
@@ -46,26 +46,10 @@ check_endemic_atlantic_ants <- function(comm, verbose = TRUE, plot = TRUE,
 
   if (verbose) message("Step 1: Preparing community data...")
 
-  # Internal endemic species list (Atlantic Forest)
-  endemic_list <- c(
-    "Acanthostichus flexuosus", "Apterostigma serratum", "Brachymyrmex delabiei",
-    "Brachymyrmex feitosai", "Camponotus fallatus", "Camponotus hermanni",
-    "Camponotus xantogaster", "Carebara nuda", "Carebara pilosa",
-    "Crematogaster montana", "Crematogaster stigmatica", "Discothyrea bobi",
-    "Eurhopalothrix depressa", "Fulakora cleae", "Heteroponera angulata",
-    "Hylomyrma villemantae", "Hypoponera leninei", "Leptanilloides atlanticus",
-    "Leptogenys academica", "Leptogenys carioca", "Monomorium delabiei",
-    "Mycetagroicus urbanus", "Mycocepurus castrator", "Myrmelachista reticulata",
-    "Neoponera concava", "Neoponera latinoda", "Oxyepoecus vivax",
-    "Pheidole abakytan", "Pheidole borgmeieri", "Pheidole brunnescens",
-    "Pheidole cangussu", "Pheidole cardinalis", "Pheidole curupira",
-    "Pheidole eidmanni", "Pheidole foederalis", "Pheidole moseni",
-    "Pheidole praeses", "Pheidole protaxi", "Poneracantha wilsoni",
-    "Procryptocerus curvistriatus", "Procryptocerus lenkoi", "Pseudomyrmex goeldii",
-    "Rhopalothrix plaumanni", "Rogeria lacertosa", "Sphinctomyrmex schoerederi",
-    "Strumigenys dentinasis", "Strumigenys substricta", "Tapinoma gibbosum",
-    "Typhlomyrmex lavra"
-  )
+  # Atlantic Forest endemic species. The list is read from the exported
+  # `endemic_db` object rather than duplicated in the source, so that the
+  # documented data and the screened list cannot diverge.
+  endemic_list <- endemic_db$species
 
   # Prepare community data
   numeric_data <- as.data.frame(comm)
@@ -108,7 +92,7 @@ check_endemic_atlantic_ants <- function(comm, verbose = TRUE, plot = TRUE,
       ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
       ggplot2::scale_fill_manual(values = c("Endemic (AF)" = "#2c7bb6", "Other/Not Listed" = "#abd9e9")) +
       ggplot2::labs(
-        title = "Proportion of Atlantic Forest Endemic Species",
+        title = "Proportion of Atlantic Forest endemic species",
         x = "Status",
         y = "Proportion"
       ) +
@@ -134,13 +118,13 @@ check_endemic_atlantic_ants <- function(comm, verbose = TRUE, plot = TRUE,
         ggplot2::geom_col(fill = "#2c7bb6", color = "black", width = 0.7) +
         ggplot2::scale_y_continuous(labels = scales::percent_format(accuracy = 0.1)) +
         ggplot2::labs(
-          title = "Endemic Species of the Atlantic Forest",
+          title = "Endemic species of the Atlantic Forest",
           x = NULL,
           y = "Proportion of Total Community"
         ) +
         ggplot2::theme_classic() +
         ggplot2::theme(
-          axis.text.x = ggplot2::element_text(angle = 45, hjust = 1, face = "italic", size = 9),
+          axis.text.x = ggplot2::element_text(angle = 45, hjust = 1, face = "italic", size = 11),
           axis.text.y = ggplot2::element_text(size = 9),
           axis.title = ggplot2::element_text(size = 11),
           plot.title = ggplot2::element_text(hjust = 0.5, size = 12, face = "bold"),

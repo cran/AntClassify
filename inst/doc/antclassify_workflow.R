@@ -51,18 +51,18 @@ colnames(dados) <- gsub("_", " ", colnames(dados))
 dados
 
 ## -----------------------------------------------------------------------------
-resultado <- antclassify(dados, validate = FALSE, plot = FALSE)
+resultado <- antclassify(dados, validate = FALSE, plot = FALSE, ask = FALSE)
 
 ## -----------------------------------------------------------------------------
 names(resultado)
 
 head(resultado$guilds$table)
-resultado$exotics
-resultado$endemics
-resultado$rarity
+resultado$exotic$table
+resultado$endemic$table
+resultado$rarity$table
 
 ## -----------------------------------------------------------------------------
-guilds <- assign_guild_ants(dados, validate = FALSE, plot = FALSE)
+guilds <- assign_guild_ants(dados, validate = FALSE, plot = FALSE, ask = FALSE)
 
 head(guilds$table)
 
@@ -80,16 +80,24 @@ rarity
 
 ## -----------------------------------------------------------------------------
 data(ant_community)
-
-# Run the pipeline on the built‑in dataset
 res_com <- antclassify_community(ant_community, guild_col = "antclassify_guild",
-                                 validate = FALSE)
-
-# Abundance matrix (sites × guilds)
+                                 validate = FALSE, ask = FALSE)
 res_com$guild_abundance
-
-# Guild richness per site
 res_com$guild_richness
+
+## -----------------------------------------------------------------------------
+data(atlantic_ants)
+dim(atlantic_ants)
+table(attr(atlantic_ants, "habitat"))
+
+res_real <- antclassify_community(atlantic_ants, guild_col = "antclassify_guild",
+                                  validate = FALSE, ask = FALSE)
+
+# site x guild abundance matrix
+res_real$guild_abundance[1:6, ]
+
+# number of guilds per site
+res_real$guild_richness
 
 ## -----------------------------------------------------------------------------
 data(ant_community)

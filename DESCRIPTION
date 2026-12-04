@@ -1,8 +1,8 @@
 Type: Package
 Package: AntClassify
 Title: Functional Guilds, Invasion Status, Endemism, and Rarity of Ants
-Version: 0.3.0
-Date: 2026-12-01
+Version: 0.3.3
+Date: 2026-12-03
 Authors@R: c(
     person("Débora C. O.", "Gonçalves", , "debora_cog@outlook.com", role = c("aut", "cre")),
     person("Nathalia S.", "Silva", role = "aut"),
@@ -41,7 +41,7 @@ Language: en-US
 LazyData: true
 NeedsCompilation: no
 RoxygenNote: 7.3.3
-Packaged: 2026-12-01 21:07:17 UTC; 55119
+Packaged: 2026-12-03 21:50:30 UTC; 55119
 Author: Débora C. O. Gonçalves [aut, cre],
   Nathalia S. Silva [aut],
   Rony P. S. Almeida [aut],
@@ -49,4 +49,4 @@ Author: Débora C. O. Gonçalves [aut, cre],
   Maria S. C. Morini [aut]
 Maintainer: Débora C. O. Gonçalves <debora_cog@outlook.com>
 Repository: CRAN
-Date/Publication: 2026-12-01 21:20:03 UTC
+Date/Publication: 2026-12-04 16:10:32 UTC

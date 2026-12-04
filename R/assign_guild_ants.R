@@ -24,9 +24,9 @@ assign_guild_ants <- function(
     comm,
     verbose = TRUE,
     plot = TRUE,
-    validate = TRUE,
+    validate = FALSE,
     delay = 0.5,
-    ask = TRUE,
+    ask = interactive(),
     preferred_guilds = NULL
 ) {
 
@@ -812,25 +812,25 @@ assign_guild_ants <- function(
   p1 <- create_plot(
     species_df,
     "antclassify_guild",
-    "Functional Guilds - AntClassify"
+    "Functional guilds: AntClassify"
   )
 
   p2 <- create_plot(
     species_df,
     "silva_guild",
-    "Functional Guilds - Silva et al. (2015)"
+    "Functional guilds: Silva et al. (2015)"
   )
 
   p3 <- create_plot(
     species_df,
     "delabie_guild",
-    "Functional Guilds - Delabie et al. (2000)"
+    "Functional guilds: Delabie et al. (2000)"
   )
 
   p4 <- create_plot(
     species_df,
     "silvestre_guild",
-    "Functional Guilds - Silvestre et al. (2003)"
+    "Functional guilds: Silvestre et al. (2003)"
   )
 
   # ---------------------------------------------------------
@@ -865,6 +865,13 @@ assign_guild_ants <- function(
   # ---------------------------------------------------------
   # Return results
   # ---------------------------------------------------------
+
+  # propagate_gbif_metadata: copy GBIF metadata attrs to the returned table
+  for (.a in c("gbif_access_date", "gbif_backbone_uuid",
+                "gbif_backbone_doi", "rgbif_version")) {
+    .v <- attr(comm, .a)
+    if (!is.null(.v)) attr(species_df, .a) <- .v
+  }
 
   invisible(
     list(
